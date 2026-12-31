@@ -1,0 +1,20 @@
+#!/bin/sh
+# Starts the app with the libraries that came with it. What these variables were before goes along under
+# PIPUP_ORIGINAL_*, so that apps opened from a popup do not get our libraries.
+here=$(dirname "$(readlink -f "$0")")
+lib=$here/usr/lib
+use() {
+    eval "export PIPUP_ORIGINAL_$1=\"\${$1-}\" $1=\"\$2\""
+}
+use LD_LIBRARY_PATH "$lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+use XDG_DATA_DIRS "$here/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+use GIO_MODULE_DIR "$lib/gio"
+use GDK_PIXBUF_MODULE_FILE "$lib/gdk-pixbuf/loaders.cache"
+use GST_PLUGIN_SYSTEM_PATH_1_0 "$lib/gstreamer"
+use GST_PLUGIN_PATH_1_0 ""
+use GST_PLUGIN_SCANNER_1_0 "$lib/gstreamer/gst-plugin-scanner"
+use GST_REGISTRY_1_0 "${XDG_CACHE_HOME:-$HOME/.cache}/pipup-desktop/gstreamer.bin"
+use GTK_PATH ""
+use GTK_EXE_PREFIX ""
+export PIPUP_APPDIR="$here"
+exec "$here/usr/bin/pipup-desktop" "$@"

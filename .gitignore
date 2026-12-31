@@ -13,6 +13,7 @@ dist/
 /macos/PiPupDesktopKit/Frameworks/
 /windows/Rtsp/win-*/
 /windows/Rtsp/COPYING.LGPLv2.1
+target/
 
 # Xcode, per person
 xcuserdata/
@@ -42,4 +43,5 @@ __pycache__/
 /home-assistant/
 /macos/PLAN.md
 /windows/PLAN.md
+/linux/PLAN.md
 /private/

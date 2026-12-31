@@ -180,9 +180,10 @@ async def test_allowed_control_appears_and_works(hass, desktop):
         call = lambda name, **data: hass.services.async_call("media_player", name, {"entity_id": player, **data}, blocking=True)
         await call("volume_set", volume_level=level)
         await call("volume_mute", is_volume_muted=s.attributes["is_volume_muted"])
-        await call("turn_on")
         assert hass.states.get(player).attributes["volume_level"] == level
-        assert any("screen" in e for e in hass.states.async_entity_ids("switch"))
+        assert any("screen" in e for e in hass.states.async_entity_ids("switch")) == SYSTEM.has_display_power
+        if SYSTEM.has_display_power:
+            await call("turn_on")
         with pytest.raises(Exception, match="not installed"):
             await desktop.runtime_data.client.launch("no.such.app")
         with pytest.raises(Exception, match="files cannot"):

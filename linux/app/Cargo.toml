@@ -1,0 +1,38 @@
+[package]
+name = "pipup-desktop"
+description = "Home Assistant popups on the Linux desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+adw = { package = "libadwaita", version = "0.9", features = ["v1_6"] }
+bytes = "1"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+gdk4-x11 = "0.11"
+gst-plugin-gtk4 = { version = "0.15", features = ["gtk_v4_16", "dmabuf"] }
+gstreamer = "0.25"
+gstreamer-sdp = "0.25"
+gstreamer-webrtc = "0.25"
+gtk = { package = "gtk4", version = "0.11", features = ["v4_16"] }
+gtk4-layer-shell = "0.9"
+if-addrs = "0.15"
+ksni = { version = "0.4", default-features = false, features = ["tokio"] }
+libpulse-binding = "2"
+libpulse-glib-binding = "2"
+mdns-sd = { version = "0.23", default-features = false, features = ["async"] }
+percent-encoding = "2"
+pipup-desktop-core = { path = "../core" }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream"] }
+rustix = { version = "1", features = ["mm", "net", "process", "system"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["net", "process", "rt-multi-thread", "sync", "time"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+wayland-client = "0.31"
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+webkit6 = "0.6"
+x11rb = { version = "0.14", features = ["dpms", "xtest"] }

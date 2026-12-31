@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=PiPup-desktop
+GenericName=Home Assistant popups
+Comment=Show cameras and alerts from Home Assistant on this PC
+Exec=pipup-desktop
+Icon=au.com.reddirtsolutions.pipupdesktop
+Categories=Utility;
+Keywords=Home Assistant;PiPup;camera;doorbell;notification;smart home;
+StartupNotify=true
+SingleMainWindow=true
+Actions=Dismiss;Quit;
+
+[Desktop Action Dismiss]
+Name=Dismiss all popups
+Exec=pipup-desktop --dismiss
+
+[Desktop Action Quit]
+Name=Quit PiPup-desktop
+Exec=pipup-desktop --quit

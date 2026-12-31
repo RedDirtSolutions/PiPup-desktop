@@ -4,13 +4,14 @@
 
 # PiPup-desktop
 
-**Home Assistant popups on your Mac or PC.**
+**Home Assistant popups on your Mac, Windows or Linux PC.**
 Live cameras, alerts, buttons and web pages, floating above whatever you are doing.
 
-### [⬇ Download for Mac or Windows](https://github.com/RedDirtSolutions/PiPup-desktop/releases)
+### [⬇ Download for Mac, Windows or Linux](https://github.com/RedDirtSolutions/PiPup-desktop/releases)
 
 macOS 15 or later · Apple silicon and Intel · signed and notarised<br>
-Windows 11 · x64 and ARM64
+Windows 11 · x64 and ARM64<br>
+Linux: Ubuntu 26.04, Debian 13, Fedora or newer · x86_64 and ARM64
 
 </div>
 
@@ -32,6 +33,8 @@ beside your TVs, so the same actions work on both.
    - **Windows:** run the installer, `x64` for most PCs and `arm64` for those with a Snapdragon
      processor. It is not signed yet, so Windows may say it protected your PC: choose **More info**,
      then **Run anyway**.
+   - **Linux:** install the `.deb` (Debian, Ubuntu) or `.rpm` (Fedora), or make the AppImage executable and open it.
+     If a firewall is on, [open port 7979](linux/README.md#good-to-know) for your home network.
 2. Open it and choose a name. When macOS asks about your local network, choose **Allow**.
 3. In Home Assistant, open **Settings → Devices & services**. Your computer is under
    **Discovered**. Choose **Add**.
@@ -79,6 +82,10 @@ you can send.
 - On Windows the network has to be set to **Private**; the installer opens the firewall for that only.
 - The PiPup protocol has no password. PiPup-desktop only accepts requests from your Home Assistant,
   but use it on a network you trust.
+- On Linux some things depend on your desktop. Under Wayland, Escape can't close popups, but you can give
+  `pipup-desktop --dismiss` a keyboard shortcut. GNOME shows the tray icon only with the AppIndicator extension; the same menu
+  is in the settings window. Some desktops don't let apps turn the display off. Fedora leaves out the H.265 video decoder,
+  and a popup then says so.
 - It doesn't update itself yet. Watch this repository's releases to hear about new versions.
 
 ## Building it yourself
@@ -92,7 +99,7 @@ cd macos
 ../contract-tests/run.sh   # against the real integration; needs uv and ffmpeg
 ```
 
-The [Windows app](windows/README.md) is built with .NET.
+The [Windows app](windows/README.md) is built with .NET, the [Linux app](linux/README.md) with Rust.
 
 ## Contributing
 
@@ -110,6 +117,9 @@ RTSP cameras are read with [FFmpeg](https://ffmpeg.org) 9.1, used unmodified und
 ships as a separate library, `RTSPReader.framework` or `RTSPReader.dll`, with its licence beside it.
 You can replace it with one built from [macos/rtsp](macos/rtsp) or [windows/Rtsp](windows/Rtsp), which
 download the exact source.
+
+The Linux packages use the libraries of your system. The AppImage carries unmodified ones from Debian; their licences and
+the addresses of their source are inside it, in `usr/share/doc/pipup-desktop`.
 
 PiPup-desktop is an independent project. It contains no PiPup code and is not affiliated with PiPup,
 its integration or Home Assistant.

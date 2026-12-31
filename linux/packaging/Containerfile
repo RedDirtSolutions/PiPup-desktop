@@ -1,0 +1,14 @@
+# The oldest system the app supports. What is built here also runs on newer ones, and not the other way round.
+FROM docker.io/library/debian:trixie
+ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates curl file dpkg-dev gcc libc6-dev pkg-config python3 rpm rustup squashfs-tools \
+        libgtk-4-dev libadwaita-1-dev libgtk4-layer-shell-dev libwebkitgtk-6.0-dev libpulse-dev \
+        libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev \
+        gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-gl gstreamer1.0-nice \
+        gstreamer1.0-pulseaudio glib-networking librsvg2-common adwaita-icon-theme gsettings-desktop-schemas \
+        bubblewrap xdg-dbus-proxy \
+    && rm -rf /var/lib/apt/lists/* \
+    && rustup default 1.99.1
+# whoever starts the container owns what it makes
+ENV CARGO_HOME=/src/linux/build/cargo HOME=/tmp

@@ -1,0 +1,4 @@
+[PiPup-desktop]
+title=PiPup-desktop
+description=Lets Home Assistant show popups on this PC. Open it only for networks you trust.
+ports=7979/tcp

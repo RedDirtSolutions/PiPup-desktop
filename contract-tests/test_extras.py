@@ -2,6 +2,8 @@
 import json
 import time
 
+import pytest
+
 from this_system import SYSTEM
 from test_media import files, media, playing  # noqa: F401
 from test_windows import call, clean, edges, notify, screen, settled, verify_cleanup, windows  # noqa: F401
@@ -13,6 +15,9 @@ def sounds():
 
 def test_clock_counts_and_corrects():
     clock = lambda s, running=True: {"seconds": s, "running": running, "maxAhead": 3}
+    # the first popup of all takes longest, above all without a graphics card, and this is about the clock
+    notify("first")
+    settled()
     notify("song", title="Song {clock}", clock=clock(59))
     assert windows()["song"]["clock"] == "0:59"
     time.sleep(1.2)
@@ -75,6 +80,7 @@ def test_mute_button(media):
     assert windows()["v"]["media"]["muted"] is False
 
 
+@pytest.mark.skipif(not SYSTEM.can_borrow_escape, reason="no app can borrow a key here")
 def test_escape_closes_popups_and_gives_the_key_back():
     notify("a")
     assert not screen()["escape"], "Escape must stay untouched unless switched on"

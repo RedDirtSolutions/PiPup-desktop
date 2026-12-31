@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+  <short>PiPup-desktop</short>
+  <description>Lets Home Assistant show popups on this PC. Open it only for networks you trust.</description>
+  <port protocol="tcp" port="7979"/>
+  <include service="mdns"/>
+</service>

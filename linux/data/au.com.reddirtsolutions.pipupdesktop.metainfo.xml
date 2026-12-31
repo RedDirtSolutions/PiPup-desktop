@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>au.com.reddirtsolutions.pipupdesktop</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>PiPup-desktop</name>
+  <summary>Home Assistant popups on your PC</summary>
+  <developer id="au.com.reddirtsolutions">
+    <name>Red Dirt Solutions</name>
+  </developer>
+  <description>
+    <p>Live cameras, alerts, buttons and web pages from Home Assistant, floating above whatever you are doing.</p>
+    <p>It needs Home Assistant and its PiPup integration. Your PC becomes one more PiPup device beside your TVs.</p>
+    <ul>
+      <li>Live video: WebRTC, RTSP, HLS, MJPEG, MP4 and a camera wall</li>
+      <li>Alerts with buttons, pictures, icons, sounds, speech, clocks and countdowns</li>
+      <li>Drag a popup and it opens there next time</li>
+      <li>If you allow it, control of volume, playback, display and apps</li>
+    </ul>
+    <p>PiPup-desktop is an independent project, not affiliated with PiPup, its integration or Home Assistant.</p>
+  </description>
+  <launchable type="desktop-id">au.com.reddirtsolutions.pipupdesktop.desktop</launchable>
+  <url type="homepage">https://github.com/RedDirtSolutions/PiPup-desktop</url>
+  <url type="bugtracker">https://github.com/RedDirtSolutions/PiPup-desktop/issues</url>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <provides>
+    <binary>pipup-desktop</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2027-01-01">
+      <description>
+        <p>The first version for Linux.</p>
+      </description>
+    </release>
+  </releases>
+</component>
