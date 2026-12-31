@@ -34,6 +34,7 @@ beside your TVs, so the same actions work on both.
      processor. It is not signed yet, so Windows may say it protected your PC: choose **More info**,
      then **Run anyway**.
    - **Linux:** install the `.deb` (Debian, Ubuntu) or `.rpm` (Fedora), or make the AppImage executable and open it.
+     The `.rpm` is not signed yet, so install it with `sudo dnf install ./pipup-desktop-*.rpm`; plain `rpm -i` may refuse it.
      If a firewall is on, [open port 7979](linux/README.md#good-to-know) for your home network.
 2. Open it and choose a name. When macOS asks about your local network, choose **Allow**.
 3. In Home Assistant, open **Settings → Devices & services**. Your computer is under
