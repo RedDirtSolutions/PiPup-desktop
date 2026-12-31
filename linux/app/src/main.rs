@@ -52,6 +52,8 @@ thread_local! {
 }
 
 fn main() -> glib::ExitCode {
+    // SAFETY: this is the first thing the app does, so there are no other threads
+    unsafe { web_engine::prepare() };
     let kind = popup_window::Kind::choose();
     #[cfg(debug_assertions)]
     if preferences::test_suite().is_some() {

@@ -7,10 +7,22 @@
 
 use crate::surroundings;
 use rustix::mm::{MprotectFlags, mprotect};
-use std::{fs, os::unix::fs::symlink, path::Path};
+use std::{env, fs, os::unix::fs::symlink, path::Path};
 
 thread_local! {
     static CONTEXT: Result<webkit6::WebContext, String> = make();
+}
+
+/// With NVIDIA's own driver, videos in pages are plain green when WebKit hands them over as GL textures, so there it has
+/// to do without. It reads this when it starts, and its processes inherit it.
+///
+/// # Safety
+/// Nothing else may be running in this process yet, because it changes the environment.
+pub unsafe fn prepare() {
+    const NO_TEXTURES: &str = "WEBKIT_GST_DISABLE_GL_SINK";
+    if Path::new("/proc/driver/nvidia/version").exists() && env::var_os(NO_TEXTURES).is_none() {
+        unsafe { env::set_var(NO_TEXTURES, "1") };
+    }
 }
 
 /// What all pages share, or why there can be no pages.
