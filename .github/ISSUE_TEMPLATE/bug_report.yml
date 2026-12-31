@@ -1,0 +1,32 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: And what did you expect? A screenshot helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [macOS, Windows, Linux]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: Of PiPup-desktop and your system. On Linux, also your desktop and which package you installed.
+      placeholder: PiPup-desktop 0.1.0, Ubuntu 26.04, GNOME, .deb
+    validations:
+      required: true
+  - type: textarea
+    id: action
+    attributes:
+      label: The action you sent
+      description: The YAML from Home Assistant. Take out passwords and tokens first.
+      render: yaml
