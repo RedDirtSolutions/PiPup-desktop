@@ -1,0 +1,106 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		A00000000000000000000001 /* PiPupDesktopKit in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000002; };
+		A00000000000000000000021 /* RTSPReader in Frameworks */ = {isa = PBXBuildFile; productRef = A00000000000000000000022; };
+		A00000000000000000000003 /* PiPup-desktop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "PiPup-desktop.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000004 /* PiPup-desktop */ = {isa = PBXFileSystemSynchronizedRootGroup; path = "PiPup-desktop"; sourceTree = "<group>"; };
+		A00000000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A00000000000000000000006 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000001, A00000000000000000000021); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000007 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000008 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000009 = {isa = PBXGroup; children = (A00000000000000000000004, A00000000000000000000005, A0000000000000000000000A); sourceTree = "<group>"; };
+		A0000000000000000000000A /* Products */ = {isa = PBXGroup; children = (A00000000000000000000003); name = Products; sourceTree = "<group>"; };
+		A0000000000000000000000B /* PiPup-desktop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0000000000000000000000D;
+			buildPhases = (A00000000000000000000007, A00000000000000000000006, A00000000000000000000008);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (A00000000000000000000004);
+			name = "PiPup-desktop";
+			packageProductDependencies = (A00000000000000000000002, A00000000000000000000022);
+			productName = "PiPup-desktop";
+			productReference = A00000000000000000000003;
+			productType = "com.apple.product-type.application";
+		};
+		A0000000000000000000000C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2730; };
+			buildConfigurationList = A0000000000000000000000E;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = A00000000000000000000009;
+			packageReferences = (A0000000000000000000000F);
+			productRefGroup = A0000000000000000000000A;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A0000000000000000000000B);
+		};
+		A00000000000000000000010 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			}; name = Debug; };
+		A00000000000000000000011 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			}; name = Release; };
+		A00000000000000000000012 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "PiPup-desktop";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Red Dirt Solutions. MIT licence.";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.reddirtsolutions.pipupdesktop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+			}; name = Debug; };
+		A00000000000000000000013 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "PiPup-desktop";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Red Dirt Solutions. MIT licence.";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = au.com.reddirtsolutions.pipupdesktop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+			}; name = Release; };
+		A0000000000000000000000D = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000012, A00000000000000000000013); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A0000000000000000000000E = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000010, A00000000000000000000011); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A0000000000000000000000F /* PiPupDesktopKit */ = {isa = XCLocalSwiftPackageReference; relativePath = PiPupDesktopKit; };
+		A00000000000000000000002 /* PiPupDesktopKit */ = {isa = XCSwiftPackageProductDependency; productName = PiPupDesktopKit; };
+		A00000000000000000000022 /* RTSPReader */ = {isa = XCSwiftPackageProductDependency; productName = RTSPReader; };
+	};
+	rootObject = A0000000000000000000000C;
+}

@@ -1,0 +1,40 @@
+# macOS
+.DS_Store
+
+# Build output
+build/
+.build/
+DerivedData/
+dist/
+*.dmg
+*.dSYM/
+/macos/PiPupDesktopKit/Frameworks/
+
+# Xcode, per person
+xcuserdata/
+*.xcuserstate
+
+# Python, for the tests
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Never publish keys, certificates or credentials
+*.p12
+*.p8
+*.cer
+*.pem
+*.key
+*.keychain*
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+
+# Other people's code, only here to test against
+/reference/
+
+# Private notes about one home
+/home-assistant/
+/macos/PLAN.md
+/private/

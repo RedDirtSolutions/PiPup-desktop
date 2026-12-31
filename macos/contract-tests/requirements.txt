@@ -1,0 +1,10 @@
+homeassistant==2026.10.4
+pytest-homeassistant-custom-component==0.13.375
+adb-shell[async]>=0.4.4
+PyTurboJPEG==1.8.3
+SQLAlchemy==2.0.54
+av==19.0.0
+fnv-hash-fast==2.0.3
+home-assistant-frontend==20260930.5
+numpy==2.3.2
+psutil-home-assistant==0.0.1
