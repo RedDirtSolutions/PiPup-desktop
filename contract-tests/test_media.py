@@ -9,6 +9,7 @@ import pytest
 import pytest_socket
 
 from conftest import state
+from this_system import SYSTEM
 from test_windows import call, clean, edges, notify, png, settled, windows  # noqa: F401
 
 
@@ -22,7 +23,7 @@ def verify_cleanup():
 def files(tmp_path_factory):
     d = tmp_path_factory.mktemp("media")
     source = ["-f", "lavfi", "-i", "testsrc2=size=640x480:rate=25:duration=6", "-f", "lavfi", "-i", "sine=duration=6"]
-    h264 = ["-c:v", "h264_videotoolbox", "-g", "25", "-c:a", "aac", "-shortest"]
+    h264 = ["-c:v", SYSTEM.encoder, "-g", "25", "-c:a", "aac", "-shortest"]
     run = lambda *a: subprocess.run(["ffmpeg", "-y", "-v", "error", *a], check=True, cwd=d)
     run(*source, *h264, "-movflags", "faststart", "clip.mp4")
     run(*source, *h264, "-hls_time", "2", "-hls_list_size", "0", "live.m3u8")
@@ -157,6 +158,9 @@ def test_picture_keeps_its_shape_and_poster_shows(media):
     notify("s", position=1, media={"whep": {"uri": "http://127.0.0.1:1/", "width": 320, "height": 240,
                                             "poster": f"{media.url}/p.png", "posterMode": "fit"}})
     time.sleep(1)
+    end = time.time() + 5  # Windows tries a refused connection for two seconds
+    while not windows()["s"]["media"]["problem"] and time.time() < end:
+        time.sleep(0.1)
     w = settled()
     assert w["p"]["media"]["picture"] and edges(w["p"])["h"] > edges(w["p"])["w"]
     assert w["s"]["media"]["poster"] and not w["s"]["media"]["playing"] and w["s"]["media"]["problem"]

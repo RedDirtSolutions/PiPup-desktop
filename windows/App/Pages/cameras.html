@@ -1,0 +1,112 @@
+<!doctype html><meta charset="utf-8"><style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: __BACKGROUND__ }
+main { display: grid; height: 100%; gap: __GAP__px;
+       grid-template: repeat(__ROWS__, minmax(0, 1fr)) / repeat(__COLUMNS__, minmax(0, 1fr)) }
+div { position: relative; min-width: 0; min-height: 0 }
+/* Edge can give an opaque video a layer of its own, and then draws a big one tiny in the corner for some seconds */
+video { position: absolute; width: 100%; height: 100%; object-fit: contain; opacity: .999 }
+span { position: absolute; left: 8px; bottom: 6px; padding: 2px 8px; border-radius: 6px;
+       font: 500 12px 'Segoe UI Variable', 'Segoe UI'; color: #fff; background: rgb(0 0 0 / .55) }
+span:empty { display: none }
+</style><main></main><script>
+const tiles = __TILES__, cameras = [], asked = new Map();
+let muted = __MUTED__, questions = 0;
+const report = message => chrome.webview.postMessage(message);
+
+// the app hands an offer to the camera server, so addresses and passwords never enter this page
+const ask = (tile, sdp) => new Promise((resolve, reject) => {
+  asked.set(++questions, { resolve, reject });
+  report({ type: 'offer', id: questions, tile, sdp });
+});
+chrome.webview.addEventListener('message', ({ data }) => {
+  const question = asked.get(data.id);
+  asked.delete(data.id);
+  if (data.answer) question?.resolve(data.answer); else question?.reject(data.problem);
+});
+
+class Camera {
+  constructor(index, tile) {
+    this.index = index;
+    this.attempt = 0;
+    const box = document.createElement('div'), label = document.createElement('span');
+    const video = this.video = document.createElement('video');
+    video.autoplay = video.playsInline = true;
+    video.muted = muted;
+    if (tile.poster) video.poster = tile.poster;
+    label.textContent = tile.label;
+    box.append(video, label);
+    document.querySelector('main').append(box);
+    const playing = () => {
+      this.attempt = 0;
+      report({ type: 'playing', tile: index, width: video.videoWidth, height: video.videoHeight });
+    };
+    video.addEventListener('playing', playing);
+    video.addEventListener('resize', playing);
+    this.connect();
+    this.watchdog = setInterval(() => this.check(), 2000);
+  }
+
+  async connect() {
+    this.timer = null;
+    this.pc?.close();
+    const pc = this.pc = new RTCPeerConnection();
+    this.bytes = 0;
+    this.heard = Date.now();
+    this.audio = !muted;
+    pc.addTransceiver('video', { direction: 'recvonly' });
+    if (this.audio) pc.addTransceiver('audio', { direction: 'recvonly' });
+    const stream = new MediaStream();
+    pc.ontrack = event => {
+      stream.addTrack(event.track);
+      this.video.srcObject = stream;
+      this.video.play().catch(() => {});
+    };
+    pc.onconnectionstatechange = () => {
+      if (pc === this.pc && ['failed', 'disconnected'].includes(pc.connectionState)) this.retry('connection lost');
+    };
+    try {
+      await pc.setLocalDescription(await pc.createOffer());
+      // the camera's own address is enough to connect, so there is no need to wait for all of ours
+      await new Promise(done => { pc.onicecandidate = done; setTimeout(done, 150); });
+      const answer = await ask(this.index, pc.localDescription.sdp);
+      if (pc === this.pc) await pc.setRemoteDescription({ type: 'answer', sdp: answer });
+    } catch (error) {
+      if (pc === this.pc) this.retry(String(error?.message ?? error));
+    }
+  }
+
+  retry(why) {
+    if (this.timer || this.stopped) return;
+    report({ type: 'error', tile: this.index, message: why });
+    this.timer = setTimeout(() => this.connect(), Math.min(8000, 1000 * 2 ** this.attempt++));
+  }
+
+  // a camera can stop sending without closing the connection
+  async check() {
+    const pc = this.pc;
+    if (this.timer || !pc) return;
+    let bytes = 0;
+    (await pc.getStats()).forEach(s => { if (s.type === 'inbound-rtp' && s.kind === 'video') bytes += s.bytesReceived; });
+    if (pc !== this.pc) return;
+    if (bytes !== this.bytes) { this.bytes = bytes; this.heard = Date.now(); }
+    else if (Date.now() - this.heard > 10000) this.retry('no picture');
+  }
+
+  setMuted() {
+    this.video.muted = muted;
+    if (!muted && !this.audio) this.connect();
+  }
+
+  stop() {
+    this.stopped = true;
+    clearInterval(this.watchdog);
+    clearTimeout(this.timer);
+    this.pc?.close();
+    this.pc = null;
+  }
+}
+
+function setMuted(value) { muted = value; cameras.forEach(c => c.setMuted()); }
+function stop() { cameras.forEach(c => c.stop()); }
+tiles.forEach((tile, i) => cameras.push(new Camera(i, tile)));
+</script>

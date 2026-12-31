@@ -1,0 +1,124 @@
+<Window
+    x:Class="PiPupDesktop.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PiPupDesktop"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Title="PiPup-desktop settings">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+    <Grid x:Name="Root">
+        <Grid.Resources>
+            <Style x:Key="Heading" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+                <Setter Property="Margin" Value="1,24,0,2" />
+                <Setter Property="AutomationProperties.HeadingLevel" Value="Level1" />
+            </Style>
+        </Grid.Resources>
+        <ScrollViewer>
+            <StackPanel MaxWidth="1000" Margin="28,0,28,28" Spacing="4">
+
+                <TextBlock Style="{StaticResource Heading}" Margin="1,12,0,2">General</TextBlock>
+                <toolkit:SettingsCard Header="Name in Home Assistant">
+                    <TextBox x:Name="NameBox" Width="240" MaxLength="80" AutomationProperties.Name="Name in Home Assistant" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Open when I sign in">
+                    <ToggleSwitch x:Name="LoginSwitch" AutomationProperties.Name="Open when I sign in" />
+                </toolkit:SettingsCard>
+
+                <TextBlock Style="{StaticResource Heading}">Popups</TextBlock>
+                <toolkit:SettingsCard Header="Show popups on">
+                    <ComboBox x:Name="ScreenBox" MinWidth="200" DisplayMemberPath="Name" AutomationProperties.Name="Show popups on" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Style" Description="Classic looks like the TV app.">
+                    <ComboBox x:Name="LookBox" MinWidth="200" AutomationProperties.Name="Style">
+                        <x:String>Windows</x:String>
+                        <x:String>Classic</x:String>
+                    </ComboBox>
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Size">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock x:Name="SizeText" VerticalAlignment="Center" />
+                        <Slider x:Name="SizeSlider" Width="200" Minimum="50" Maximum="200" StepFrequency="10" SmallChange="10" LargeChange="50"
+                                IsThumbToolTipEnabled="False" AutomationProperties.Name="Size" />
+                    </StackPanel>
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Remember where I move popups"
+                                      Description="Drag a popup to move it. The next popup of the same kind opens where you left it.">
+                    <ToggleSwitch x:Name="RememberSwitch" AutomationProperties.Name="Remember where I move popups" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Moved popups">
+                    <Button x:Name="ResetButton">Return to their places</Button>
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Close popups with Escape"
+                                      Description="While a popup is showing, Escape closes it instead of reaching the app you are using. Popups without a time limit stay.">
+                    <ToggleSwitch x:Name="EscapeSwitch" AutomationProperties.Name="Close popups with Escape" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Try it out">
+                    <Button x:Name="TestButton">Show test popup</Button>
+                </toolkit:SettingsCard>
+
+                <TextBlock Style="{StaticResource Heading}">Sound</TextBlock>
+                <toolkit:SettingsCard Header="Mute all popups">
+                    <ToggleSwitch x:Name="MuteSwitch" AutomationProperties.Name="Mute all popups" />
+                </toolkit:SettingsCard>
+                <StackPanel x:Name="SoundCards" Spacing="4">
+                    <toolkit:SettingsCard Header="Chime">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Slider x:Name="ChimeSlider" Width="120" AutomationProperties.Name="Chime volume" ToolTipService.ToolTip="Chime volume" />
+                            <ComboBox x:Name="ChimeBox" Width="240" AutomationProperties.Name="Chime" />
+                        </StackPanel>
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard Header="Voice">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Slider x:Name="VoiceSlider" Width="120" AutomationProperties.Name="Voice volume" ToolTipService.ToolTip="Voice volume" />
+                            <ComboBox x:Name="VoiceBox" Width="240" DisplayMemberPath="Name" AutomationProperties.Name="Voice" />
+                        </StackPanel>
+                    </toolkit:SettingsCard>
+                </StackPanel>
+
+                <TextBlock Style="{StaticResource Heading}">Home Assistant may control</TextBlock>
+                <toolkit:SettingsCard Header="Volume">
+                    <ToggleSwitch x:Name="VolumeSwitch" AutomationProperties.Name="Volume" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Playback in other apps">
+                    <ToggleSwitch x:Name="PlaybackSwitch" AutomationProperties.Name="Playback in other apps" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Display"
+                                      Description="Turn it off and on. Some laptops go to sleep when their display is off, and then cannot be reached.">
+                    <ToggleSwitch x:Name="DisplaySwitch" AutomationProperties.Name="Display" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Apps and links">
+                    <ToggleSwitch x:Name="AppsSwitch" AutomationProperties.Name="Apps and links" />
+                </toolkit:SettingsCard>
+                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="1,4,0,0">
+                    After a change, reload this PC in Home Assistant’s PiPup integration so its controls appear or disappear there.
+                </TextBlock>
+
+                <TextBlock Style="{StaticResource Heading}">Connection</TextBlock>
+                <toolkit:SettingsCard Header="Home Assistant">
+                    <local:ConnectionStatus x:Name="Status" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Address of this PC">
+                    <TextBlock x:Name="AddressText" IsTextSelectionEnabled="True" TextAlignment="Right" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Only accept popups from Home Assistant"
+                                      Description="When off, any device on your network can show popups on this PC.">
+                    <ToggleSwitch x:Name="TrustedSwitch" AutomationProperties.Name="Only accept popups from Home Assistant" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Forget Home Assistant"
+                                      Description="If this PC is still set up there, it reconnects within a minute. To disconnect it for good, remove it there.">
+                    <Button x:Name="ForgetButton">Forget</Button>
+                </toolkit:SettingsCard>
+
+                <TextBlock Style="{StaticResource Heading}">About</TextBlock>
+                <toolkit:SettingsCard x:Name="AboutCard" Header="PiPup-desktop" Description="MIT licence, © 2026 Red Dirt Solutions">
+                    <TextBlock x:Name="VersionText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="FFmpeg" Description="Reads RTSP cameras. Used under the LGPL 2.1.">
+                    <Button x:Name="LicenceButton">Show licence</Button>
+                </toolkit:SettingsCard>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

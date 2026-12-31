@@ -7,6 +7,8 @@ import subprocess
 import threading
 import time
 
+from this_system import SYSTEM
+
 
 def split(annexb):
     return [u for u in re.split(rb"\x00\x00\x00\x01|\x00\x00\x01", annexb) if u]
@@ -17,7 +19,7 @@ class Camera:
         path = folder / "camera.h264"
         if not path.exists():
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=640x480:rate=25:duration=2",
-                            "-c:v", "h264_videotoolbox", "-g", "25", "-bf", "0", "-f", "h264", str(path)], check=True)
+                            "-c:v", SYSTEM.encoder, "-g", "25", "-bf", "0", "-f", "h264", path.name], check=True, cwd=folder)
         self.units = split(path.read_bytes())
         self.sets = [next(u for u in self.units if u[0] & 31 == t) for t in (7, 8)]
         self.login, self.connections, self.logins, self.open, self.drop = login, 0, 0, 0, False

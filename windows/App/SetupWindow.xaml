@@ -1,0 +1,37 @@
+<Window
+    x:Class="PiPupDesktop.SetupWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PiPupDesktop"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Title="Set up PiPup-desktop">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+    <Grid x:Name="Root" RowDefinitions="*,Auto">
+        <ScrollViewer>
+            <StackPanel Margin="28,20,28,20" Spacing="4">
+                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1">Add this PC to Home Assistant</TextBlock>
+                <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,16">
+                    In Home Assistant, open Settings → Devices &amp; services. Look for this PC’s name under Discovered, then choose Add.
+                </TextBlock>
+                <toolkit:SettingsCard Header="Name in Home Assistant">
+                    <TextBox x:Name="NameBox" Width="200" MaxLength="80" AutomationProperties.Name="Name in Home Assistant" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Open when I sign in">
+                    <ToggleSwitch x:Name="LoginSwitch" IsOn="True" AutomationProperties.Name="Open when I sign in" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard Header="Home Assistant">
+                    <local:ConnectionStatus x:Name="Status" />
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard x:Name="ManualCard" Header="Not discovered?">
+                    <TextBlock x:Name="ManualText" IsTextSelectionEnabled="True" TextAlignment="Right" />
+                </toolkit:SettingsCard>
+            </StackPanel>
+        </ScrollViewer>
+        <Grid Grid.Row="1" Padding="28,16" Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <Button x:Name="OpenButton" Visibility="Collapsed">Open Home Assistant</Button>
+            <Button x:Name="DoneButton" Style="{StaticResource AccentButtonStyle}" MinWidth="96" HorizontalAlignment="Right">Done</Button>
+        </Grid>
+    </Grid>
+</Window>

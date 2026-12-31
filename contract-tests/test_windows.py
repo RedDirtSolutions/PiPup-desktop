@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import pytest
 
 from conftest import PORT, state
+from this_system import SYSTEM
 
 
 @pytest.fixture(autouse=True)
@@ -69,7 +70,7 @@ def clean(app):
 def test_floats_above_everything_on_every_space():
     notify("a")
     w = settled()["a"]
-    assert w["visible"] and w["alpha"] == 1 and w["level"] == 25 and w["allSpaces"]
+    assert w["visible"] and w["alpha"] == 1 and SYSTEM.is_on_top(w) and w["allSpaces"]
 
 
 def test_stack_closes_the_gap_and_keeps_its_order():

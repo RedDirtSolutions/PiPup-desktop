@@ -2,6 +2,7 @@
 import json
 import time
 
+from this_system import SYSTEM
 from test_media import files, media, playing  # noqa: F401
 from test_windows import call, clean, edges, notify, screen, settled, verify_cleanup, windows  # noqa: F401
 
@@ -35,11 +36,11 @@ def test_sound_and_speech_only_when_new():
     before = len(sounds()["log"])
     log = lambda: sounds()["log"][before:]
     notify("d", sound="default", tts="Someone is at the door", ttsLanguage="en-GB")
-    assert log() == ["sound default", "speech en-GB Someone is at the door"]
+    assert log() == ["sound default", SYSTEM.speech("en-GB", "Someone is at the door")]
     notify("d", sound="default", tts="Someone is at the door", ttsLanguage="en-GB", message="update")
     assert len(log()) == 2
     notify("d", sound="default", tts="They left", message="update", ttsLanguage="nl")
-    assert log()[2:] == ["speech nl-NL They left"]
+    assert log()[2:] == [SYSTEM.speech("nl-NL", "They left")]
     time.sleep(0.3)
     assert sounds()["speaking"]
     call("/test/hover", {"key": "d", "inside": "true"})

@@ -1,0 +1,2 @@
+# run in WSL and on the Mac, also when checked out on Windows
+*.sh text eol=lf

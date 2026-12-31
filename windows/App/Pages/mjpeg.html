@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>html, body { margin: 0; height: 100%; background: __BACKGROUND__ }
+img { width: 100%; height: 100%; object-fit: contain }</style><img><script>
+const img = document.querySelector('img'), report = message => chrome.webview.postMessage(message);
+let wait = 1000, shown = false;
+img.onload = () => { wait = 1000; if (!shown) { shown = true; report('playing'); } };
+img.onerror = () => { report('failed'); shown = false; setTimeout(load, wait); wait = Math.min(8000, wait * 2); };
+// the address is signed, so only the part after # may change
+const load = () => { img.src = __URL__ + '#' + Date.now(); };
+load();
+</script>

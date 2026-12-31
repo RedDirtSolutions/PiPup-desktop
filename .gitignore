@@ -4,11 +4,15 @@
 # Build output
 build/
 .build/
+bin/
+obj/
 DerivedData/
 dist/
 *.dmg
 *.dSYM/
 /macos/PiPupDesktopKit/Frameworks/
+/windows/Rtsp/win-*/
+/windows/Rtsp/COPYING.LGPLv2.1
 
 # Xcode, per person
 xcuserdata/
@@ -37,4 +41,5 @@ __pycache__/
 # Private notes about one home
 /home-assistant/
 /macos/PLAN.md
+/windows/PLAN.md
 /private/
