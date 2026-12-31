@@ -63,13 +63,31 @@ doc=$root/usr/share/doc/pipup-desktop
 mkdir -p "$doc"
 cp "$here/../../LICENSE" "$doc/LICENSE"
 cp "$licences" "$doc/third-party.txt"
+# Debian's licence notices refer to the full texts in this folder, which other systems don't have
+cp -rL /usr/share/common-licenses "$doc/common-licenses"
+printf '%s\n' adwaita-icon-theme gsettings-desktop-schemas libgtk-4-common > "$doc/more"
 # where the source of each library is, in the very version that is in here
 {
-    echo "The libraries in usr/lib are unmodified files of these packages, only without debug symbols."
-    echo "Their licences are in the folder licences, their source is at the address behind each."
+    cat << END
+PiPup-desktop itself is under the MIT licence, in the file LICENSE. This AppImage also contains libraries under the GNU
+General Public License, version 2 or later, among them FAAD2, LZO and JBIG-KIT. The AppImage as a whole is passed on under
+the GNU General Public License, version 3: common-licenses/GPL-3. The source of PiPup-desktop, and of those three, is at
+https://github.com/RedDirtSolutions/PiPup-desktop/releases
+
+Code from FAAD2 is copyright (c) Nero AG, www.nero.com
+
+The start of the file, which opens it, is the runtime of the AppImage project:
+https://github.com/AppImage/type2-runtime/releases/tag/${runtime##*-}
+
+The libraries in usr/lib are unmodified files of these packages, only without debug symbols; the icons and settings
+schemas in usr/share are from them too. Their licences are in the folder licences. Where those name a file in
+/usr/share/common-licenses, it is in the folder common-licenses. Their source is at the address behind each.
+
+END
     find "$lib" -type f -printf '%f\n' | sort -u | while read -r name; do
         find -L "$system" /usr/lib/gcc -name "$name" -print -quit 2>/dev/null
-    done | xargs -r realpath | xargs -r dpkg -S 2>/dev/null | cut -d: -f1 | sort -u | while read -r package; do
+    done | xargs -r realpath | xargs -r dpkg -S 2>/dev/null | cut -d: -f1 |
+        cat - "$doc/more" | sort -u | while read -r package; do
         dpkg-query -W -f '${binary:Package} ${source:Package} ${source:Version}\n' "$package" 2>/dev/null | head -1
     done | while read -r package source source_version; do
         echo "${package%:*}: https://snapshot.debian.org/package/$source/$source_version/"
@@ -77,6 +95,7 @@ cp "$licences" "$doc/third-party.txt"
         [ ! -e "/usr/share/doc/${package%:*}/copyright" ] || cp -L "/usr/share/doc/${package%:*}/copyright" "$doc/licences/${package%:*}.txt"
     done
 } > "$doc/libraries.txt"
+rm "$doc/more"
 
 find "$lib" -type f -name '*.so*' -exec strip --strip-unneeded {} + 2>/dev/null || true
 install -m755 "$here/AppRun" "$root/AppRun"

@@ -119,8 +119,10 @@ ships as a separate library, `RTSPReader.framework` or `RTSPReader.dll`, with it
 You can replace it with one built from [macos/rtsp](macos/rtsp) or [windows/Rtsp](windows/Rtsp), which
 download the exact source.
 
-The Linux packages use the libraries of your system. The AppImage carries unmodified ones from Debian; their licences and
-the addresses of their source are inside it, in `usr/share/doc/pipup-desktop`.
+The Linux packages use the libraries of your system. The AppImage carries unmodified ones from Debian, some of them under
+the GPL: FAAD2, LZO and JBIG-KIT. PiPup-desktop's own code stays MIT, but the AppImage as a whole is passed on under the
+GPL 3. The licences and the addresses of the source are inside it, in `usr/share/doc/pipup-desktop`, and the source of
+those three is also beside it on the releases page.
 
 PiPup-desktop is an independent project. It contains no PiPup code and is not affiliated with PiPup,
 its integration or Home Assistant.
