@@ -20,6 +20,8 @@ Live cameras, alerts, buttons and web pages, floating above whatever you are doi
 
 ## Features
 
+<img src="docs/stack.jpg" width="340" align="right" alt="Three stacked alerts with buttons">
+
 - **Live video:** WebRTC, RTSP, HLS, MJPEG, MP4 and a camera wall
 - **Alerts:** buttons, pictures, icons, sounds, speech, clocks and countdowns
 - **Yours to arrange:** drag a popup and it opens there next time
@@ -54,13 +56,10 @@ Not discovered? Add the PiPup integration by hand, with the address in PiPup-des
 
 ## Your first popup
 
-<img src="docs/stack.jpg" width="380" align="right" alt="Three stacked alerts with buttons">
-
 ```yaml
 action: pipup.show
 target:
-  # your computer's popup sensor
-  entity_id: binary_sensor.pipup_my_mac_popup
+  entity_id: binary_sensor.pipup_my_mac_popup   # your computer's popup sensor
 data:
   title: Someone is at the front door
   whep_url: http://frigate.local:1984/api/webrtc?src=front_door
@@ -72,8 +71,6 @@ data:
 ```
 
 The [integration's documentation](https://github.com/mhoogenbosch/ha-pipup#readme) lists everything you can send.
-
-<br clear="right">
 
 ## Good to know
 
