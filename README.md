@@ -11,7 +11,7 @@ Live cameras, alerts, buttons and web pages, floating above whatever you are doi
 
 macOS 15 or later · Apple silicon and Intel · signed and notarised<br>
 Windows 11 · x64 and ARM64<br>
-Linux: Ubuntu 26.04, Debian 13, Fedora or newer · x86_64 and ARM64
+Linux: Ubuntu 26.04, Debian 13, Fedora or newer · x86_64
 
 </div>
 
